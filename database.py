@@ -15,11 +15,17 @@ def is_admin(user_id: str) -> bool:
     return len(result.data) > 0
 
 
-def get_or_create_store(name: str) -> dict:
+def get_or_create_store(
+    name: str, city: str | None = None, district: str | None = None, zipcode: str | None = None
+) -> dict:
     result = supabase.table("stores").select("*").eq("store_name", name).execute()
     if result.data:
         return result.data[0]
-    result = supabase.table("stores").insert({"store_name": name}).execute()
+    result = (
+        supabase.table("stores")
+        .insert({"store_name": name, "city": city, "district": district, "zipcode": zipcode})
+        .execute()
+    )
     return result.data[0]
 
 
