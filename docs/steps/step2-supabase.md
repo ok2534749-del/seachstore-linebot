@@ -10,7 +10,7 @@
 |------|:----:|------|
 | Supabase 帳號 | ✓ | https://supabase.com/ |
 | Supabase 專案 | ✓ | 已建立 |
-| `SUPABASE_URL` | ✓ | Project Settings → API → Project URL |
+| `SUPABASE_URL` | ✓ | Project Settings → API → Project URL（格式 `https://xxxxx.supabase.co`，**不含** `/rest/v1/` 路徑） |
 | `SUPABASE_SERVICE_ROLE_KEY` | ✓ | `service_role` secret（**不是** `anon` key） |
 | Step 1 完成 | ✓ | 需要管理者 `user_id` |
 | 管理者 LINE `user_id` | ✓ | 從 Step 1 Flask log 取得 |
