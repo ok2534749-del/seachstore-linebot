@@ -1,4 +1,4 @@
-# Step 4：管理者 CSV 上傳
+# Step 5：管理者 CSV 上傳
 
 ## 目標
 
@@ -8,7 +8,7 @@
 
 ## 執行前需要
 
-- Step 1～3 完成
+- Step 1～4 完成
 - `admins` 表已有管理者 `user_id`
 
 ## CSV 格式
@@ -105,4 +105,4 @@ CSV injection（儲存格以 `=`/`+`/`-`/`@` 開頭在 Excel 開啟時被當公�
 
 ## 下一步
 
-→ [Step 5：標籤指令](step5-tags.md)
+→ [Step 6：Render 部署](step6-deploy.md)

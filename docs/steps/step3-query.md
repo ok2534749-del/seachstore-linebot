@@ -102,4 +102,4 @@ def parse_query(text):
 
 ## 下一步
 
-→ [Step 4：CSV 上傳](step4-csv.md)
+→ [Step 4：管理者標籤指令](step4-update-store-info.md)

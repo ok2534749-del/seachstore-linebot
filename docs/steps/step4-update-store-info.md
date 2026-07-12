@@ -1,4 +1,4 @@
-# Step 5：管理者標籤指令
+# Step 4：管理者標籤指令
 
 ## 目標
 
@@ -6,7 +6,7 @@
 
 ## 執行前需要
 
-- Step 1～4 完成
+- Step 1～3 完成
 - `admins` 表已有管理者 `user_id`
 
 ## 指令格式
@@ -49,4 +49,4 @@
 
 ## 下一步
 
-→ [Step 6：Render 部署](step6-deploy.md)
+→ [Step 5：CSV 上傳](step5-update-menu.md)
