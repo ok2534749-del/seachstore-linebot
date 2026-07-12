@@ -35,20 +35,34 @@ def upsert_menu_item(store_id: int, item_name: str, price: int) -> dict:
     return result.data[0]
 
 
-def update_store_tags(store_name: str, tags: str) -> dict:
+def update_store_tags(store_name: str, tags: list[str]) -> dict:
     result = (
         supabase.table("stores").update({"tags": tags}).eq("store_name", store_name).execute()
     )
     return result.data[0]
 
 
-def search_stores(tags: list[str] | None = None, price: int | None = None) -> list[dict]:
+def get_all_tags() -> list[str]:
+    result = supabase.table("stores").select("tags").execute()
+    return sorted({tag for row in result.data for tag in row["tags"]})
+
+
+def search_stores(
+    tags: list[str] | None = None,
+    price: int | None = None,
+    city: str | None = None,
+    district: str | None = None,
+) -> list[dict]:
     query = supabase.table("stores").select("*")
-    for tag in tags or []:
-        query = query.ilike("tags", f"%{tag}%")
+    if tags:
+        query = query.contains("tags", tags)
+    if city:
+        query = query.eq("city", city)
+    if district:
+        query = query.eq("district", district)
 
     if price is not None:
-        menu_result = supabase.table("menu").select("store_id").lte("price", price).execute()
+        menu_result = supabase.table("menu").select("store_id").eq("price", price).execute()
         store_ids = {row["store_id"] for row in menu_result.data}
         if not store_ids:
             return []

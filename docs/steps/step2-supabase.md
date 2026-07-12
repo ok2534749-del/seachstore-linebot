@@ -28,8 +28,13 @@
 CREATE TABLE stores (
     store_id SERIAL PRIMARY KEY,
     store_name TEXT NOT NULL UNIQUE,
-    tags TEXT DEFAULT ''
+    tags TEXT[] DEFAULT '{}',
+    city TEXT,
+    district TEXT,
+    zipcode TEXT
 );
+
+CREATE INDEX idx_stores_tags ON stores USING GIN (tags);
 
 CREATE TABLE menu (
     id SERIAL PRIMARY KEY,
@@ -45,6 +50,8 @@ CREATE TABLE admins (
 ```
 
 `UNIQUE (store_id, item_name)` 供 CSV 重複上傳時 upsert。
+
+`tags` 改用 `TEXT[]`（搭配 GIN index）而非逗號分隔字串，避免子字串誤判並支援索引查詢；`city`/`district`/`zipcode` 依 `RefData/CountyCityDistrict.txt` 比對填入，供地區查詢用。
 
 ## database.py 函式
 

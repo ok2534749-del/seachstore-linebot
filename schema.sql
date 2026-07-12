@@ -1,8 +1,13 @@
 CREATE TABLE stores (
     store_id SERIAL PRIMARY KEY,
     store_name TEXT NOT NULL UNIQUE,
-    tags TEXT DEFAULT ''
+    tags TEXT[] DEFAULT '{}',
+    city TEXT,
+    district TEXT,
+    zipcode TEXT
 );
+
+CREATE INDEX idx_stores_tags ON stores USING GIN (tags);
 
 CREATE TABLE menu (
     id SERIAL PRIMARY KEY,
