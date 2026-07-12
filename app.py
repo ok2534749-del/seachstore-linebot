@@ -52,13 +52,10 @@ def parse_query(text):
     return tags, price, city, district
 
 
-def format_reply(stores, price):
+def format_reply(stores):
     lines = [f"找到 {len(stores)} 間符合的店家：", ""]
     for store in stores:
-        query = supabase.table("menu").select("item_name, price").eq("store_id", store["store_id"])
-        if price is not None:
-            query = query.eq("price", price)
-        items = query.execute().data
+        items = supabase.table("menu").select("item_name, price").eq("store_id", store["store_id"]).execute().data
 
         header = f"【{store['store_name']}】標籤：{','.join(store['tags'])}"
         if store.get("city"):
@@ -70,9 +67,16 @@ def format_reply(stores, price):
 
 
 UPDATE_MENU_PREFIX = "更新菜單-"
+QUERY_PREFIX = "查詢店家"
 CSV_HEADER = ["store_name", "item_name", "price"]
 MENU_ROW_HEADER = ["item_name", "price"]
 STORE_INFO_PATTERN = re.compile(r"^更新店家\s+(\S+)\s+(\S+)(?:\s+(.+))?\s*$")
+USAGE_HINT = (
+    "請使用以下指令：\n"
+    "查詢店家 <標籤/價格/地區關鍵字>\n"
+    "更新店家 <店名> <標籤1>,<標籤2> <地址文字>\n"
+    "更新菜單-<店名>（換行接品項,價格）"
+)
 
 
 def find_store(store_name: str) -> dict | None:
@@ -211,13 +215,16 @@ def handle_text_message(event):
         else:
             first_line, _, rest = text[len(UPDATE_MENU_PREFIX):].partition("\n")
             reply = process_menu_update(first_line.strip(), rest)
-    else:
-        tags, price, city, district = parse_query(text)
+    elif text.startswith(QUERY_PREFIX):
+        query_text = text[len(QUERY_PREFIX):].strip()
+        tags, price, city, district = parse_query(query_text)
         if not tags and price is None and not city:
-            reply = "請輸入想找的標籤、價格或地區，例如：「便宜的飲料店 台北市大安區 價位在50元」"
+            reply = "請輸入想找的標籤、價格或地區，例如：「查詢店家 便宜的飲料店 台北市大安區 價位在50元」"
         else:
             stores = search_stores(tags=tags, price=price, city=city, district=district)
-            reply = format_reply(stores, price) if stores else "查無符合的店家"
+            reply = format_reply(stores) if stores else "查無符合的店家"
+    else:
+        reply = USAGE_HINT
 
     messaging_api.reply_message(
         ReplyMessageRequest(
