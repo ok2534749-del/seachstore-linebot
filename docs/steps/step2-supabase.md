@@ -58,10 +58,10 @@ CREATE TABLE admins (
 | 函式 | 用途 |
 |------|------|
 | `is_admin(user_id)` | 檢查是否為管理者 |
-| `get_or_create_store(name)` | 取得或新增店家 |
+| `upsert_store_info(name, tags, city, district, zipcode)` | 更新或新增店家資訊（標籤＋地址，見 Step 4） |
 | `upsert_menu_item(store_id, item_name, price)` | 新增或更新品項 |
-| `update_store_tags(store_name, tags)` | 更新店家標籤 |
-| `search_stores(tags, price)` | 標籤 + 價格交集查詢 |
+| `get_all_tags()` | 取得目前所有出現過的標籤（見 Step 3） |
+| `search_stores(tags, price, city, district)` | 標籤 + 價格 + 地區交集查詢 |
 
 ## 手動操作
 

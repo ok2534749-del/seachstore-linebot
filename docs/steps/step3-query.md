@@ -7,11 +7,11 @@
 ## 執行前需要
 
 - Step 1、Step 2 完成
-- 測試資料（Step 4/5 完成後用 CSV + 標籤指令建立；或手動在 Supabase 插入）
+- 測試資料（Step 4 完成後用「更新店家」指令建立；或手動在 Supabase 插入）
 
 ## 解析邏輯（寫在 app.py）
 
-標籤不再寫死清單，改用 `database.get_all_tags()` 動態取得目前資料庫中所有出現過的標籤（來源：管理者透過 CSV/指令上傳，見 Step 4/5）；縣市/行政區則用 `regions.py` 比對（資料來源 `RefData/CountyCityDistrict.txt`，涵蓋台灣 22 縣市、371 筆縣市＋行政區組合）。
+標籤不再寫死清單，改用 `database.get_all_tags()` 動態取得目前資料庫中所有出現過的標籤（來源：管理者透過 Step 4 的「更新店家」指令設定）；縣市/行政區則用 `regions.py` 比對（資料來源 `RefData/CountyCityDistrict.txt`，涵蓋台灣 22 縣市、371 筆縣市＋行政區組合）。
 
 ```python
 def parse_query(text):
@@ -102,4 +102,4 @@ def parse_query(text):
 
 ## 下一步
 
-→ [Step 4：管理者標籤指令](step4-update-store-info.md)
+→ [Step 4：更新店家資訊](step4-update-store-info.md)

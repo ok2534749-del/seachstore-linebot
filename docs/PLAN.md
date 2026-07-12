@@ -33,8 +33,8 @@ LINE → POST /callback → app.py → database.py → Supabase
 | 1 | Webhook 收發 | [step1-webhook.md](steps/step1-webhook.md) |
 | 2 | Supabase 建表 + database.py | [step2-supabase.md](steps/step2-supabase.md) |
 | 3 | 自然語言查詢 | [step3-query.md](steps/step3-query.md) |
-| 4 | 管理者標籤指令 | [step4-update-store-info.md](steps/step4-update-store-info.md) |
-| 5 | 管理者 CSV 上傳 | [step5-update-menu.md](steps/step5-update-menu.md) |
+| 4 | 更新店家資訊（標籤＋地址） | [step4-update-store-info.md](steps/step4-update-store-info.md) |
+| 5 | 更新菜單 | [step5-update-menu.md](steps/step5-update-menu.md) |
 | 6 | Render 部署 | [step6-deploy.md](steps/step6-deploy.md) |
 
 環境與金鑰設定見 [ENVIRONMENT.md](ENVIRONMENT.md)。

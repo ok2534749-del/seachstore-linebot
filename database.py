@@ -15,17 +15,18 @@ def is_admin(user_id: str) -> bool:
     return len(result.data) > 0
 
 
-def get_or_create_store(
-    name: str, city: str | None = None, district: str | None = None, zipcode: str | None = None
+def upsert_store_info(
+    name: str, tags: list[str], city: str | None, district: str | None, zipcode: str | None
 ) -> dict:
-    result = supabase.table("stores").select("*").eq("store_name", name).execute()
-    if result.data:
-        return result.data[0]
-    result = (
-        supabase.table("stores")
-        .insert({"store_name": name, "city": city, "district": district, "zipcode": zipcode})
-        .execute()
-    )
+    payload = {"tags": tags}
+    if city:
+        payload.update({"city": city, "district": district, "zipcode": zipcode})
+
+    existing = supabase.table("stores").select("store_id").eq("store_name", name).execute()
+    if existing.data:
+        result = supabase.table("stores").update(payload).eq("store_name", name).execute()
+    else:
+        result = supabase.table("stores").insert({**payload, "store_name": name}).execute()
     return result.data[0]
 
 
@@ -37,13 +38,6 @@ def upsert_menu_item(store_id: int, item_name: str, price: int) -> dict:
             on_conflict="store_id,item_name",
         )
         .execute()
-    )
-    return result.data[0]
-
-
-def update_store_tags(store_name: str, tags: list[str]) -> dict:
-    result = (
-        supabase.table("stores").update({"tags": tags}).eq("store_name", store_name).execute()
     )
     return result.data[0]
 
